@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/*  Palet warna default (fallback). Nilai sebenarnya diinjeksi dari           */
+/*  src/config/site.ts lewat getThemeCssVariables() pada <html>.              */
+/* -------------------------------------------------------------------------- */
+:root {
+  --brand-50: #eef7ff;
+  --brand-100: #d9ecff;
+  --brand-200: #bcdeff;
+  --brand-300: #8ec8ff;
+  --brand-400: #59a9ff;
+  --brand-500: #3188f7;
+  --brand-600: #1b6be4;
+  --brand-700: #1755c1;
+  --brand-800: #19479c;
+  --brand-900: #1a3e7a;
+
+  --accent-50: #fffbeb;
+  --accent-100: #fef3c7;
+  --accent-200: #fde68a;
+  --accent-300: #fcd34d;
+  --accent-400: #fbbf24;
+  --accent-500: #f59e0b;
+  --accent-600: #d97706;
+  --accent-700: #b45309;
+  --accent-800: #92400e;
+  --accent-900: #78350f;
+
+  --wa: #25d366;
+  --wa-hover: #1da851;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Tailwind theme tokens -> memakai CSS variables agar mudah diganti         */
+/* -------------------------------------------------------------------------- */
+@theme inline {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+
+  --color-wa: var(--wa);
+  --color-wa-hover: var(--wa-hover);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Base                                                                      */
+/* -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--brand-200);
+  color: var(--brand-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Motion — hanya aktif jika pengguna tidak memilih reduced motion.          */
+/*  Semua efek adalah progressive enhancement: tanpa dukungan browser,        */
+/*  konten tetap tampil normal (static & visible).                            */
+/* -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Reveal halus saat elemen masuk viewport (CSS scroll-driven animation) */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+
+  /* Menu mobile */
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .menu-enter {
+    animation: menu-in 0.22s ease-out both;
+  }
+
+  /* Kartu dekoratif melayang di hero */
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .float-card {
+    animation: float-y 5.5s ease-in-out infinite;
+  }
+
+  .float-card-delay {
+    animation: float-y 6.5s ease-in-out 0.8s infinite;
+  }
+
+  /* Ring pulse tombol WhatsApp melayang */
+  @keyframes wa-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  .wa-pulse {
+    animation: wa-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+/* Reduced motion: matikan smooth scroll, animasi dekoratif tidak dipasang */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

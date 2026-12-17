@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Placeholder foto packing pakaian wangi tahan lama">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5B8DEF"/>
+      <stop offset="1" stop-color="#19479C"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#ffffff" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <rect width="800" height="600" fill="url(#dots)"/>
+  <circle cx="690" cy="90" r="170" fill="#ffffff" opacity="0.08"/>
+  <circle cx="100" cy="540" r="140" fill="#ffffff" opacity="0.07"/>
+  <rect x="32" y="28" width="158" height="38" rx="19" fill="#ffffff" opacity="0.18"/>
+  <text x="111" y="53" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="#ffffff">FOTO CONTOH</text>
+  <g fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <path d="M 282 248 H 518 L 552 452 Q 556 476 532 476 H 268 Q 244 476 248 452 Z"/>
+    <path d="M 332 248 V 212 C 332 168 468 168 468 212 V 248"/>
+    <path d="M 250 302 Q 232 320 250 338 T 250 374" stroke-width="9" opacity="0.65"/>
+    <path d="M 550 302 Q 568 320 550 338 T 550 374" stroke-width="9" opacity="0.65"/>
+  </g>
+  <path d="M 400 316 l 12 30 30 12 -30 12 -12 30 -12 -30 -30 -12 30 -12 z" fill="#FDE68A"/>
+  <path d="M 332 390 l 6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 z" fill="#FDE68A" opacity="0.95"/>
+  <path d="M 466 384 l 6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 z" fill="#FDE68A" opacity="0.95"/>
+</svg>
