@@ -91,9 +91,9 @@ export const siteConfig = {
     description:
       "Jasa laundry kiloan & satuan di Bandung dengan layanan express 24 jam, gratis antar-jemput, dan garansi cuci ulang.",
     /** Format wajib: 628xxx (tanpa +, tanpa spasi, tanpa tanda hubung). */
-    whatsappNumber: "6281234567890",
+    whatsappNumber: "6282216671437",
     /** Tampilan nomor untuk ditampilkan di halaman. */
-    whatsappDisplay: "0812-3456-7890",
+    whatsappDisplay: "0822-1667-1437",
     city: "Bandung",
   },
 
@@ -158,7 +158,7 @@ export const siteConfig = {
     primaryCta: "Pesan via WhatsApp",
     secondaryCta: "Lihat Harga",
     whatsappMessage:
-      "Halo Kilat Laundry, saya mau pesan layanan laundry. Boleh dibantu cek paket dan estimasi harganya?",
+      "Halo, saya tertarik tanya pembuatan website landing page seperti demo Kilat Laundry ini.",
     ratingValue: "4.9/5",
     trustText: "Dipercaya 500+ pelanggan di Bandung",
     quickStats: [
@@ -231,7 +231,7 @@ export const siteConfig = {
         ],
         isPopular: false,
         whatsappMessage:
-          "Halo Kilat Laundry, saya mau pesan paket *Cuci Komplit Reguler* (Rp 7.000/kg). Boleh info estimasi dan jadwal antar-jemputnya?",
+          "Halo, saya tertarik tanya pembuatan website landing page seperti demo Kilat Laundry ini.",
       },
       {
         id: "express",
@@ -250,7 +250,7 @@ export const siteConfig = {
         isPopular: true,
         popularLabel: "Paling Laris",
         whatsappMessage:
-          "Halo Kilat Laundry, saya mau pesan paket *Cuci Komplit Express* (Rp 12.000/kg — Paling Laris) yang selesai 24 jam. Boleh dibantu prosesnya?",
+          "Halo, saya tertarik tanya pembuatan website landing page seperti demo Kilat Laundry ini.",
       },
       {
         id: "satuan",
@@ -268,7 +268,7 @@ export const siteConfig = {
         ],
         isPopular: false,
         whatsappMessage:
-          "Halo Kilat Laundry, saya mau tanya & pesan layanan *Cuci Satuan & Item Besar* (mulai Rp 15.000/pcs). Barangnya: [tulis jenis barang].",
+          "Halo, saya tertarik tanya pembuatan website landing page seperti demo Kilat Laundry ini.",
       },
     ] satisfies ServicePackage[],
   },
@@ -382,7 +382,7 @@ export const siteConfig = {
     whatsappNote:
       "Ada pertanyaan soal lokasi atau antar jemput? Chat kami langsung, dibalas cepat setiap hari.",
     whatsappMessage:
-      "Halo Kilat Laundry, saya mau tanya lokasi outlet dan jadwal antar-jemput.",
+      "Halo, saya tertarik tanya pembuatan website landing page seperti demo Kilat Laundry ini.",
     googleMapsLink:
       "https://www.google.com/maps/search/?api=1&query=Jl.%20Melati%20No.%2024%2C%20Coblong%2C%20Bandung",
     embedUrl:
