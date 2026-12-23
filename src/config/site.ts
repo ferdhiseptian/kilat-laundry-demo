@@ -3,7 +3,6 @@ import {
   Clock,
   Flame,
   ShieldCheck,
-  Shirt,
   Sparkles,
   Truck,
   WashingMachine,
@@ -32,7 +31,13 @@ export type NavItem = {
   href: string;
 };
 
-export type Advantage = {
+export type ProcessStep = {
+  step: number;
+  title: string;
+  description: string;
+};
+
+export type HygieneStandard = {
   icon: LucideIcon;
   title: string;
   description: string;
@@ -40,24 +45,29 @@ export type Advantage = {
 
 export type ServicePackage = {
   id: string;
-  icon: LucideIcon;
   name: string;
-  price: string;
+  priceValue: number;
   unit: string;
   estimate: string;
+  minFreePickupKg: number;
   description: string;
   features: string[];
   isPopular?: boolean;
   popularLabel?: string;
-  /** Teks yang otomatis terisi di chat WhatsApp saat tombol paket diklik. */
   whatsappMessage: string;
+};
+
+export type SatuanAddon = {
+  id: string;
+  name: string;
+  priceValue: number;
+  unit: string;
 };
 
 export type GalleryItem = {
   id: string;
   title: string;
-  category: string;
-  /** Path gambar di folder public, contoh: "/images/galeri-1.svg" */
+  caption: string;
   image: string;
   alt: string;
 };
@@ -70,6 +80,11 @@ export type Testimonial = {
   initials: string;
 };
 
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
 export type OpeningHour = {
   day: string;
   time: string;
@@ -78,43 +93,32 @@ export type OpeningHour = {
 type CssVariables = CSSProperties & Record<`--${string}`, string>;
 
 /* ========================================================================== */
-/*  KONFIGURASI UTAMA — GANTI DATA DI SINI UNTUK SETIAP KLIEN                 */
+/*  KONFIGURASI UTAMA                                                         */
 /* ========================================================================== */
 
 export const siteConfig = {
-  /* ---------------------------------------------------------------------- */
-  /* 1. Identitas bisnis                                                    */
-  /* ---------------------------------------------------------------------- */
   business: {
     name: "Kilat Laundry",
-    tagline: "Bersih, Wangi, Selesai Sehari",
+    tagline: "Cuci Higienis & Antar Jemput Coblong",
     description:
-      "Jasa laundry kiloan & satuan di Bandung dengan layanan express 24 jam, gratis antar-jemput, dan garansi cuci ulang.",
-    /** Format wajib: 628xxx (tanpa +, tanpa spasi, tanpa tanda hubung). */
+      "Studio laundry kiloan dan satuan di Coblong, Bandung. Sistem satu mesin satu pelanggan, penimbangan digital di depan rumah, layanan express 24 jam, dan garansi cuci ulang.",
     whatsappNumber: "6282216671437",
-    /** Tampilan nomor untuk ditampilkan di halaman. */
     whatsappDisplay: "0822-1667-1437",
     city: "Bandung",
   },
 
-  /* ---------------------------------------------------------------------- */
-  /* 2. Palet warna utama                                                   */
-  /*    Ganti kode hex di bawah ini untuk mengubah warna seluruh halaman.   */
-  /*    brand  = warna utama (tombol, judul, latar lembut, gradasi)         */
-  /*    accent = warna aksen (label "Paling Laris", bintang, highlight)     */
-  /* ---------------------------------------------------------------------- */
   theme: {
     brand: {
-      50: "#EEF7FF",
-      100: "#D9ECFF",
-      200: "#BCDEFF",
-      300: "#8EC8FF",
-      400: "#59A9FF",
-      500: "#3188F7",
-      600: "#1B6BE4",
-      700: "#1755C1",
-      800: "#19479C",
-      900: "#1A3E7A",
+      50: "#F0FDFA",
+      100: "#CCFBF1",
+      200: "#99F6E4",
+      300: "#5EEAD4",
+      400: "#2DD4BF",
+      500: "#14B8A6",
+      600: "#0F766E",
+      700: "#0D5E58",
+      800: "#114A46",
+      900: "#0B3331",
     } satisfies ColorScale,
     accent: {
       50: "#FFFBEB",
@@ -129,260 +133,299 @@ export const siteConfig = {
       900: "#78350F",
     } satisfies ColorScale,
     whatsapp: {
-      base: "#25D366",
-      hover: "#1DA851",
+      base: "#1F9D55",
+      hover: "#178044",
     },
   },
 
-  /* ---------------------------------------------------------------------- */
-  /* 3. Navigasi navbar & footer                                            */
-  /* ---------------------------------------------------------------------- */
   nav: [
-    { label: "Beranda", href: "#beranda" },
-    { label: "Keunggulan", href: "#keunggulan" },
-    { label: "Layanan & Harga", href: "#layanan" },
+    { label: "Cara Kerja", href: "#cara-kerja" },
+    { label: "Paket & Kalkulator", href: "#layanan" },
     { label: "Galeri", href: "#galeri" },
-    { label: "Testimoni", href: "#testimoni" },
+    { label: "FAQ", href: "#faq" },
     { label: "Lokasi", href: "#lokasi" },
   ] satisfies NavItem[],
 
-  /* ---------------------------------------------------------------------- */
-  /* 4. Hero section                                                        */
-  /* ---------------------------------------------------------------------- */
   hero: {
-    badge: "Laundry kiloan & satuan • Antar jemput gratis area kota",
-    headline: "Cucian Bersih, Wangi, dan",
-    headlineAccent: "Selesai Sehari.",
+    cityLabel: "Coblong, Bandung",
+    headline: "Cucian bersih, terlipat rapi, diantar tepat waktu",
     subheadline:
-      "Serahkan tumpukan cucian Anda ke Kilat Laundry. Kami cuci, keringkan, setrika, dan lipat rapi — tinggal terima beres tanpa keluar rumah.",
-    primaryCta: "Pesan via WhatsApp",
-    secondaryCta: "Lihat Harga",
+      "Kami mencuci pakaian Anda terpisah dengan sistem satu mesin satu pelanggan. Kurir kami menimbang langsung di lokasi untuk area Dago, Dipatiukur, Sukajadi, dan Ciumbuleuit.",
+    primaryCta: "Hitung & Jadwalkan Jemput",
+    secondaryCta: "Chat WhatsApp",
     whatsappMessage:
-      "Halo, saya tertarik tanya pembuatan website landing page seperti demo Kilat Laundry ini.",
-    ratingValue: "4.9/5",
-    trustText: "Dipercaya 500+ pelanggan di Bandung",
-    quickStats: [
-      { value: "24 Jam", label: "Layanan express" },
-      { value: "Gratis", label: "Antar jemput min. 3 kg" },
-      { value: "100%", label: "Garansi cuci ulang" },
-    ],
+      "Halo Kilat Laundry, saya ingin menjadwalkan penjemputan cucian di area Coblong/Bandung.",
+    factLine:
+      "1 mesin 1 pelanggan · Timbang digital di lokasi · Garansi cuci ulang 1x24 jam",
+    image: "/images/hero-laundry.jpg",
+    imageAlt:
+      "Tumpukan handuk katun putih dan pakaian linen bersih yang terlipat rapi di meja kayu terang studio Kilat Laundry",
+    imageCaption: "Hasil lipatan studio · Siap masuk kemasan breathable",
   },
 
-  /* ---------------------------------------------------------------------- */
-  /* 5. Keunggulan usaha (4 item, ikon Lucide)                              */
-  /*    Daftar ikon Lucide lain: https://lucide.dev/icons                   */
-  /* ---------------------------------------------------------------------- */
-  advantages: {
-    eyebrow: "Keunggulan",
-    title: "Kenapa Pilih Kilat Laundry?",
+  process: {
+    eyebrow: "Cara Kerja",
+    title: "Empat langkah tanpa keluar rumah",
     subtitle:
-      "Bukan sekadar bersih — kami pastikan cucian Anda wangi tahan lama, rapi, dan kembali tepat waktu.",
-    items: [
+      "Jadwalkan lewat WhatsApp atau kalkulator biaya di bawah, lalu pantau status cucian sampai kembali ke pintu rumah.",
+    steps: [
       {
-        icon: Clock,
-        title: "Selesai Tepat Waktu",
+        step: 1,
+        title: "Jadwalkan jemput",
         description:
-          "Pilih layanan Reguler (2–3 hari) atau Express yang selesai dalam 24 jam tanpa mengurangi kualitas.",
+          "Pilih slot pagi, siang, atau sore melalui WhatsApp. Kurir konfirmasi 15 menit sebelum tiba.",
       },
       {
-        icon: Sparkles,
-        title: "Bersih & Wangi Tahan Lama",
+        step: 2,
+        title: "Timbang transparan",
         description:
-          "Deterjen ramah lingkungan dan pewangi premium pilihan yang lembut di kain serta tahan hingga berhari-hari.",
+          "Cucian ditimbang dengan timbangan digital di hadapan Anda dan nota digital dikirim langsung ke chat.",
+      },
+      {
+        step: 3,
+        title: "Cuci terpisah",
+        description:
+          "Pakaian diproses satu mesin untuk satu pelanggan memakai deterjen rendah residu dan setrika uap.",
+      },
+      {
+        step: 4,
+        title: "Antar rapi & wangi",
+        description:
+          "Pakaian dikemas rapi dengan pelindung debu dan diantar kembali sesuai jadwal paket.",
+      },
+    ] satisfies ProcessStep[],
+  },
+
+  advantages: {
+    eyebrow: "Standar Studio",
+    title: "Standar higienis dan garansi layanan",
+    subtitle:
+      "Setiap order diperlakukan dengan prosedur pencucian terukur agar warna awet dan kain tidak cepat melar.",
+    items: [
+      {
+        icon: WashingMachine,
+        title: "Satu mesin satu pelanggan",
+        description:
+          "Kami tidak mencampur pakaian antar pelanggan. Setiap order mendapat siklus cuci dan bilas tersendiri.",
       },
       {
         icon: Truck,
-        title: "Antar Jemput Gratis",
+        title: "Antar jemput gratis radius 5 km",
         description:
-          "Cukup chat WhatsApp, kurir kami menjemput dan mengantar kembali cucian Anda — gratis min. 3 kg area kota.",
+          "Gratis untuk minimum 3 kg pada paket Reguler atau 2 kg pada Express di area Coblong, Dago, dan Sukajadi.",
+      },
+      {
+        icon: Clock,
+        title: "Tersedia Express 24 jam",
+        description:
+          "Cucian yang masuk sebelum pukul 10.00 WIB dapat selesai pada keesokan paginya dengan kualitas lipat yang sama.",
       },
       {
         icon: ShieldCheck,
-        title: "Garansi Cuci Ulang",
+        title: "Garansi cuci ulang 1x24 jam",
         description:
-          "Hasil belum sesuai harapan? Laporkan dalam 1×24 jam dan kami cuci ulang gratis tanpa biaya tambahan.",
+          "Jika ada noda tertinggal atau aroma kurang sesuai, laporkan dalam 24 jam setelah diterima untuk dicuci ulang gratis.",
       },
-    ] satisfies Advantage[],
+    ] satisfies HygieneStandard[],
   },
 
-  /* ---------------------------------------------------------------------- */
-  /* 6. Layanan & harga                                                     */
-  /*    Tandai satu paket dengan isPopular: true untuk label "Paling Laris" */
-  /* ---------------------------------------------------------------------- */
   services: {
-    eyebrow: "Layanan & Harga",
-    title: "Pilih Paket Laundry Favoritmu",
+    eyebrow: "Paket & Kalkulator",
+    title: "Pilih paket dan hitung estimasi biaya",
     subtitle:
-      "Harga jujur tanpa biaya tersembunyi. Klik tombol pesan dan chat WhatsApp otomatis terisi dengan pilihan paket Anda.",
-    note: "Harga per kilogram berlaku untuk cucian harian. Konsultasi gratis untuk cucian khusus seperti bed cover, karpet, atau gorden.",
+      "Bandingkan tarif kiloan di atas, lalu gunakan kalkulator di bawah untuk melihat total biaya dan mengirim jadwal jemput ke WhatsApp.",
+    note: "Tarif kiloan berlaku untuk pakaian harian. Untuk jaket kulit, jas wol, atau karpet tebal, kurir akan mengonfirmasi harga satuan saat penjemputan.",
     items: [
       {
         id: "reguler",
-        icon: WashingMachine,
         name: "Cuci Komplit Reguler",
-        price: "Rp 7.000",
+        priceValue: 7000,
         unit: "/ kg",
-        estimate: "Estimasi 2–3 hari",
-        description: "Pilihan hemat untuk cucian harian keluarga.",
+        estimate: "2 - 3 hari",
+        minFreePickupKg: 3,
+        description: "Untuk cucian harian keluarga dan anak kost.",
         features: [
-          "Cuci, keringkan, setrika & lipat rapi",
-          "Deterjen hypoallergenic & pewangi premium",
-          "Gratis antar-jemput min. 3 kg (radius 5 km)",
+          "Cuci, keringkan, setrika uap, dan lipat rapi",
+          "Deterjen hypoallergenic lembut di kulit",
+          "Gratis antar jemput min. 3 kg (radius 5 km)",
         ],
-        isPopular: false,
         whatsappMessage:
-          "Halo, saya tertarik tanya pembuatan website landing page seperti demo Kilat Laundry ini.",
+          "Halo Kilat Laundry, saya ingin pesan paket Cuci Komplit Reguler (Rp 7.000/kg). Mohon info slot jemput hari ini.",
       },
       {
         id: "express",
-        icon: Flame,
         name: "Cuci Komplit Express",
-        price: "Rp 12.000",
+        priceValue: 12000,
         unit: "/ kg",
-        estimate: "Estimasi 24 jam",
-        description: "Butuh cepat untuk acara atau kerjaan besok? Ini jawabannya.",
+        estimate: "24 jam",
+        minFreePickupKg: 2,
+        description: "Prioritas antrean saat pakaian dibutuhkan cepat.",
         features: [
-          "Semua layanan paket Reguler",
-          "Prioritas antrean — selesai dalam 24 jam",
-          "Update status cucian via WhatsApp",
-          "Gratis antar-jemput min. 2 kg",
+          "Semua proses paket Reguler",
+          "Prioritas mesin, selesai dalam 24 jam",
+          "Update status cuci dan kirim via WhatsApp",
+          "Gratis antar jemput min. 2 kg (radius 5 km)",
         ],
         isPopular: true,
-        popularLabel: "Paling Laris",
+        popularLabel: "Paling banyak dipilih",
         whatsappMessage:
-          "Halo, saya tertarik tanya pembuatan website landing page seperti demo Kilat Laundry ini.",
+          "Halo Kilat Laundry, saya ingin pesan paket Cuci Komplit Express 24 Jam (Rp 12.000/kg). Mohon jadwal jemput terdekat.",
       },
       {
-        id: "satuan",
-        icon: Shirt,
-        name: "Cuci Satuan & Item Besar",
-        price: "Rp 15.000",
-        unit: "/ pcs",
-        estimate: "Estimasi 2–4 hari",
-        description: "Perawatan khusus untuk item besar dan bahan sensitif.",
+        id: "cuci-lipat",
+        name: "Cuci Kering Lipat",
+        priceValue: 5500,
+        unit: "/ kg",
+        estimate: "2 hari",
+        minFreePickupKg: 4,
+        description: "Tanpa setrika, hemat untuk kaus santai dan sprei tipis.",
         features: [
-          "Bed cover, selimut, karpet & gorden",
-          "Cuci satuan: kemeja, jas, dress, jaket",
-          "Pewangi eksklusif & packing plastik rapi",
-          "Konsultasi jenis bahan gratis via WA",
+          "Cuci terpisah dan pengeringan penuh",
+          "Dilipat rapi berdasarkan jenis pakaian",
+          "Gratis antar jemput min. 4 kg (radius 5 km)",
         ],
-        isPopular: false,
         whatsappMessage:
-          "Halo, saya tertarik tanya pembuatan website landing page seperti demo Kilat Laundry ini.",
+          "Halo Kilat Laundry, saya ingin pesan paket Cuci Kering Lipat (Rp 5.500/kg). Mohon jadwal penjemputan.",
       },
     ] satisfies ServicePackage[],
+    satuanAddons: [
+      { id: "bed-cover", name: "Bed Cover Besar", priceValue: 25000, unit: "pcs" },
+      { id: "selimut", name: "Selimut / Sprei Set", priceValue: 15000, unit: "set" },
+      { id: "jas", name: "Jas / Blazer", priceValue: 22000, unit: "pcs" },
+      { id: "sepatu", name: "Sepatu Kanvas", priceValue: 30000, unit: "pasang" },
+    ] satisfies SatuanAddon[],
+    fragranceOptions: [
+      "Sakura Fresh",
+      "Clean Linen",
+      "Tanpa Parfum (Bayi/Sensitif)",
+    ],
+    pickupSlots: [
+      "Pagi (08.00 - 11.00)",
+      "Siang (13.00 - 16.00)",
+      "Sore (16.00 - 19.00)",
+    ],
+    pickupFeeUnderMin: 8000,
   },
 
-  /* ---------------------------------------------------------------------- */
-  /* 7. Galeri foto / portofolio                                            */
-  /*    Ganti file di public/images/ atau ubah path pada properti image.    */
-  /* ---------------------------------------------------------------------- */
   gallery: {
-    eyebrow: "Galeri",
-    title: "Galeri & Hasil Kerja Kami",
+    eyebrow: "Galeri Studio",
+    title: "Peralatan bersih dan hasil finishing rapi",
     subtitle:
-      "Intip suasana outlet dan hasil cucian yang rapi sebelum diantar kembali ke pelanggan.",
+      "Klik foto untuk memperbesar dan meninjau detail studio kami.",
     items: [
       {
         id: "galeri-1",
-        title: "Lipatan Rapi Siap Antar",
-        category: "Hasil Cucian",
-        image: "/images/galeri-1.svg",
-        alt: "Tumpukan pakaian bersih yang terlipat rapi",
+        title: "Mesin Front-Loading Terpisah",
+        caption:
+          "Deretan mesin stainless steel yang dibersihkan rutin agar pakaian bebas bau apek.",
+        image: "/images/galeri-1.jpg",
+        alt: "Deretan mesin cuci front-loading stainless steel di studio Kilat Laundry bernuansa putih dan kayu oak",
       },
       {
         id: "galeri-2",
-        title: "Outlet Bersih & Higienis",
-        category: "Suasana Outlet",
-        image: "/images/galeri-2.svg",
-        alt: "Suasana outlet laundry yang bersih dan nyaman",
+        title: "Setrika Uap Lembut di Kain",
+        caption:
+          "Finishing uap menjaga kerah kemeja dan serat linen tetap halus tanpa bekas gosong.",
+        image: "/images/galeri-2.jpg",
+        alt: "Proses setrika uap pada kemeja linen putih bersih di gantungan kayu dengan cahaya jendela alami",
       },
       {
         id: "galeri-3",
-        title: "Mesin Cuci Modern",
-        category: "Peralatan",
-        image: "/images/galeri-3.svg",
-        alt: "Mesin cuci front loading modern milik Kilat Laundry",
-      },
-      {
-        id: "galeri-4",
-        title: "Setrika Uap Premium",
-        category: "Proses",
-        image: "/images/galeri-4.svg",
-        alt: "Proses setrika uap premium agar pakaian licin dan wangi",
-      },
-      {
-        id: "galeri-5",
-        title: "Packing Wangi Tahan Lama",
-        category: "Finishing",
-        image: "/images/galeri-5.svg",
-        alt: "Packing pakaian bersih dengan pewangi tahan lama",
-      },
-      {
-        id: "galeri-6",
-        title: "Antar Jemput Gratis",
-        category: "Layanan",
-        image: "/images/galeri-6.svg",
-        alt: "Kurir Kilat Laundry mengantar pesanan pelanggan",
+        title: "Lipatan Bersih Siap Kemas",
+        caption:
+          "Setiap tumpukan handuk dan pakaian harian dipisahkan sesuai warna sebelum dibungkus.",
+        image: "/images/hero-laundry.jpg",
+        alt: "Tumpukan handuk katun putih dan pakaian linen bersih yang terlipat rapi di meja kayu terang",
       },
     ] satisfies GalleryItem[],
   },
 
-  /* ---------------------------------------------------------------------- */
-  /* 8. Testimoni pelanggan (3 item)                                        */
-  /* ---------------------------------------------------------------------- */
   testimonials: {
-    eyebrow: "Testimoni",
-    title: "Kata Pelanggan Kami",
-    subtitle: "Kepuasan pelanggan adalah prioritas kami — dan ini kata mereka.",
+    eyebrow: "Ulasan Pelanggan",
+    title: "Pengalaman pelanggan di sekitar Bandung",
+    subtitle: "Catatan singkat dari pelanggan rumah tangga, pekerja, dan pemilik usaha.",
     items: [
       {
         name: "Anisa Rahma",
-        role: "Ibu Rumah Tangga • Coblong",
+        role: "Ibu Rumah Tangga · Coblong",
         quote:
-          "Hasil cucian selalu wangi banget dan lipatannya rapi. Pakai paket express, pagi kirim sore udah balik. Antar jemputnya juga on time!",
+          "Saya pilih opsi tanpa parfum untuk baju anak. Hasilnya bersih, tidak meninggalkan bau detergen menyengat, dan kurir selalu kirim pesan sebelum datang.",
         rating: 5,
         initials: "AR",
       },
       {
         name: "Budi Santoso",
-        role: "Karyawan Swasta • Sukajadi",
+        role: "Karyawan Swasta · Sukajadi",
         quote:
-          "Awalnya coba-coba paket reguler, ternyata bersih dan nggak bau apek. Sekarang jadi langganan mingguan sekeluarga. Harganya masuk akal.",
+          "Kemeja kerja disetrika uap dengan rapi tanpa garis mengilap. Penimbangan dilakukan langsung di depan pagar jadi tidak pernah ragu soal berat.",
         rating: 5,
         initials: "BS",
       },
       {
         name: "Dewi Lestari",
-        role: "Pemilik Kafe • Dago",
+        role: "Pemilik Kafe · Dago",
         quote:
-          "Bed cover dan gorden kafe dicuci di sini, hasilnya seperti baru. Timnya ramah, komunikatif via WhatsApp, dan selalu tepat jadwal.",
+          "Sering kirim taplak meja dan apron kafe pakai paket express. Jam 9 pagi dijemput, besok pagi sudah kembali terbungkus rapi.",
         rating: 5,
         initials: "DL",
       },
     ] satisfies Testimonial[],
   },
 
-  /* ---------------------------------------------------------------------- */
-  /* 9. Lokasi, jam buka, dan Google Maps                                   */
-  /*    embedUrl didapat dari Google Maps > Share > Embed a map > salin src  */
-  /* ---------------------------------------------------------------------- */
+  faq: {
+    eyebrow: "Tanya Jawab",
+    title: "Pertanyaan yang sering diajukan",
+    subtitle: "Hal teknis seputar penjemputan, perawatan kain, dan pembayaran.",
+    items: [
+      {
+        question: "Apakah pakaian saya dicampur dengan pelanggan lain?",
+        answer:
+          "Tidak. Kami menerapkan sistem satu mesin untuk satu pelanggan. Pakaian putih dan pakaian warna mudah luntur juga dapat dipisahkan dengan catatan saat pemesanan.",
+      },
+      {
+        question: "Bagaimana sistem pembayaran laundry antar jemput?",
+        answer:
+          "Pembayaran dilakukan setelah nota timbangan digital diterima atau saat pakaian diantar kembali. Kami menerima transfer bank, QRIS, dan uang tunai.",
+      },
+      {
+        question: "Area mana saja yang gratis ongkos antar jemput?",
+        answer:
+          "Radius 5 km dari Jl. Melati Coblong meliputi Dago, Dipatiukur, Sukajadi, Ciumbuleuit, dan Sekeloa gratis antar jemput selama berat memenuhi minimum paket.",
+      },
+      {
+        question: "Bagaimana cara mengajukan garansi cuci ulang?",
+        answer:
+          "Cukup kirim foto bagian pakaian yang kurang bersih ke WhatsApp kami maksimal 1x24 jam setelah cucian diterima. Kurir akan menjemput dan mengantar ulang tanpa biaya.",
+      },
+      {
+        question: "Apakah aman untuk pakaian bayi atau kulit sensitif?",
+        answer:
+          "Aman. Pilih opsi Tanpa Parfum (Bayi/Sensitif) pada kalkulator atau tulis di catatan WhatsApp agar kami gunakan deterjen cair hypoallergenic tanpa pewangi tambahan.",
+      },
+    ] satisfies FaqItem[],
+  },
+
   location: {
     eyebrow: "Lokasi & Jam Buka",
-    title: "Mudah Ditemukan, Antar Jemput Gratis",
+    title: "Mampir ke outlet atau jadwalkan kurir",
     subtitle:
-      "Mampir langsung ke outlet kami atau minta dijemput — kami siap melayani setiap hari.",
+      "Buka setiap hari di kawasan Coblong, Bandung. Anda juga bisa dropship cucian langsung di meja resepsionis.",
     address:
       "Jl. Melati No. 24, Kel. Sukamaju, Kec. Coblong, Kota Bandung, Jawa Barat 40132",
+    schedule: {
+      weekday: { open: 7, close: 21 },
+      saturday: { open: 8, close: 20 },
+      sunday: { open: 9, close: 17 },
+    },
     hours: [
-      { day: "Senin – Jumat", time: "07.00 – 21.00" },
-      { day: "Sabtu", time: "08.00 – 20.00" },
-      { day: "Minggu", time: "09.00 – 17.00" },
+      { day: "Senin - Jumat", time: "07.00 - 21.00 WIB" },
+      { day: "Sabtu", time: "08.00 - 20.00 WIB" },
+      { day: "Minggu", time: "09.00 - 17.00 WIB" },
     ] satisfies OpeningHour[],
     whatsappNote:
-      "Ada pertanyaan soal lokasi atau antar jemput? Chat kami langsung, dibalas cepat setiap hari.",
+      "Perlu cek apakah alamat Anda masuk radius gratis antar jemput? Kirim share location ke WhatsApp kami.",
     whatsappMessage:
-      "Halo, saya tertarik tanya pembuatan website landing page seperti demo Kilat Laundry ini.",
+      "Halo Kilat Laundry, saya ingin mengecek jangkauan antar jemput untuk alamat saya di Bandung.",
     googleMapsLink:
       "https://www.google.com/maps/search/?api=1&query=Jl.%20Melati%20No.%2024%2C%20Coblong%2C%20Bandung",
     embedUrl:
@@ -396,10 +439,6 @@ export type SiteConfig = typeof siteConfig;
 /*  HELPERS                                                                   */
 /* ========================================================================== */
 
-/**
- * Membuat link WhatsApp (wa.me) lengkap dengan pesan otomatis.
- * Nomor dinormalisasi: hanya angka, dan awalan 0 diubah menjadi 62.
- */
 export function buildWhatsAppUrl(message?: string): string {
   let number = siteConfig.business.whatsappNumber.replace(/\D/g, "");
   if (number.startsWith("0")) {
@@ -412,11 +451,13 @@ export function buildWhatsAppUrl(message?: string): string {
   return `${baseUrl}?text=${encodeURIComponent(message)}`;
 }
 
-/**
- * Mengubah palet warna di `siteConfig.theme` menjadi CSS custom properties
- * yang dipasang di elemen <html>. Variabel ini dipakai oleh kelas Tailwind
- * `brand-*`, `accent-*`, dan `wa` (lihat src/app/globals.css).
- */
+export function formatRupiah(value: number): string {
+  const formatted = Math.max(0, Math.round(value))
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return `Rp ${formatted}`;
+}
+
 export function getThemeCssVariables(): CssVariables {
   const vars: Record<string, string> = {
     "--wa": siteConfig.theme.whatsapp.base,
@@ -437,3 +478,5 @@ export function getThemeCssVariables(): CssVariables {
 
   return vars as unknown as CssVariables;
 }
+
+export { Flame, Sparkles };

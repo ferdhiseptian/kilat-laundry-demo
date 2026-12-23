@@ -1,10 +1,12 @@
 import { Advantages } from "@/components/Advantages";
+import { Faq } from "@/components/Faq";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
 import { Location } from "@/components/Location";
 import { Navbar } from "@/components/Navbar";
+import { ProcessSteps } from "@/components/ProcessSteps";
 import { Services } from "@/components/Services";
 import { Testimonials } from "@/components/Testimonials";
 import { siteConfig } from "@/config/site";
@@ -18,7 +20,7 @@ export default function HomePage() {
     name: business.name,
     description: business.description,
     telephone: `+${business.whatsappNumber}`,
-    priceRange: "Rp 7.000 - Rp 35.000",
+    priceRange: "Rp 5.500 - Rp 30.000",
     address: {
       "@type": "PostalAddress",
       streetAddress: location.address,
@@ -41,10 +43,12 @@ export default function HomePage() {
 
       <main>
         <Hero />
+        <ProcessSteps />
         <Advantages />
         <Services />
         <Gallery />
         <Testimonials />
+        <Faq />
         <Location />
       </main>
 

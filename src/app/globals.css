@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/*  Palet warna default (fallback). Nilai sebenarnya diinjeksi dari           */
-/*  src/config/site.ts lewat getThemeCssVariables() pada <html>.              */
+/*  Palet fallback Fresh Deep Teal & Warm Linen Amber di atas Cool Alabaster. */
+/*  Nilai utama diinjeksi dari src/config/site.ts lewat <html> style.         */
 /* -------------------------------------------------------------------------- */
 :root {
-  --brand-50: #eef7ff;
-  --brand-100: #d9ecff;
-  --brand-200: #bcdeff;
-  --brand-300: #8ec8ff;
-  --brand-400: #59a9ff;
-  --brand-500: #3188f7;
-  --brand-600: #1b6be4;
-  --brand-700: #1755c1;
-  --brand-800: #19479c;
-  --brand-900: #1a3e7a;
+  --brand-50: #f0fdfa;
+  --brand-100: #ccfbf1;
+  --brand-200: #99f6e4;
+  --brand-300: #5eead4;
+  --brand-400: #2dd4bf;
+  --brand-500: #14b8a6;
+  --brand-600: #0f766e;
+  --brand-700: #0d5e58;
+  --brand-800: #114a46;
+  --brand-900: #0b3331;
 
   --accent-50: #fffbeb;
   --accent-100: #fef3c7;
@@ -27,13 +27,12 @@
   --accent-800: #92400e;
   --accent-900: #78350f;
 
-  --wa: #25d366;
-  --wa-hover: #1da851;
+  --wa: #1f9d55;
+  --wa-hover: #178044;
+
+  --ease-out-snappy: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Tailwind theme tokens -> memakai CSS variables agar mudah diganti         */
-/* -------------------------------------------------------------------------- */
 @theme inline {
   --color-brand-50: var(--brand-50);
   --color-brand-100: var(--brand-100);
@@ -62,6 +61,7 @@
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -74,8 +74,8 @@ html {
 }
 
 body {
-  background-color: #ffffff;
-  color: #0f172a;
+  background-color: #f7f9fb;
+  color: #111827;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -83,46 +83,63 @@ body {
 }
 
 ::selection {
-  background-color: var(--brand-200);
+  background-color: var(--brand-100);
   color: var(--brand-900);
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand-500);
+  outline: 2px solid var(--brand-600);
   outline-offset: 3px;
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Motion — hanya aktif jika pengguna tidak memilih reduced motion.          */
-/*  Semua efek adalah progressive enhancement: tanpa dukungan browser,        */
-/*  konten tetap tampil normal (static & visible).                            */
+/*  Native <dialog> modal scroll containment & backdrop (Modern Web Guidance) */
 /* -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  /* Reveal halus saat elemen masuk viewport (CSS scroll-driven animation) */
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes reveal-up {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+dialog:modal {
+  overscroll-behavior: contain;
+}
 
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 50%;
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(11 51 49 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.lightbox-dialog[open] {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 180ms var(--ease-out-snappy),
+      transform 180ms var(--ease-out-snappy),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+
+  @starting-style {
+    dialog.lightbox-dialog[open] {
+      opacity: 0;
+      transform: scale(0.97);
     }
   }
 
-  /* Menu mobile */
+  dialog::backdrop {
+    opacity: 1;
+    transition: opacity 180ms ease-out,
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+
+  @starting-style {
+    dialog::backdrop {
+      opacity: 0;
+    }
+  }
+
   @keyframes menu-in {
     from {
       opacity: 0;
-      transform: translateY(-6px);
+      transform: translateY(-4px);
     }
     to {
       opacity: 1;
@@ -131,47 +148,77 @@ body {
   }
 
   .menu-enter {
-    animation: menu-in 0.22s ease-out both;
-  }
-
-  /* Kartu dekoratif melayang di hero */
-  @keyframes float-y {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-8px);
-    }
-  }
-
-  .float-card {
-    animation: float-y 5.5s ease-in-out infinite;
-  }
-
-  .float-card-delay {
-    animation: float-y 6.5s ease-in-out 0.8s infinite;
-  }
-
-  /* Ring pulse tombol WhatsApp melayang */
-  @keyframes wa-pulse {
-    0% {
-      transform: scale(1);
-      opacity: 0.55;
-    }
-    70%,
-    100% {
-      transform: scale(1.6);
-      opacity: 0;
-    }
-  }
-
-  .wa-pulse {
-    animation: wa-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    animation: menu-in 160ms var(--ease-out-snappy) both;
   }
 }
 
-/* Reduced motion: matikan smooth scroll, animasi dekoratif tidak dipasang */
+/* -------------------------------------------------------------------------- */
+/*  Native <details> FAQ Accordion (Modern Web Guidance)                      */
+/* -------------------------------------------------------------------------- */
+.faq-accordion details {
+  border-bottom: 1px solid #e2e8ee;
+}
+
+.faq-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding-block: 1.125rem;
+  padding-inline: 0.25rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: #111827;
+  transition: color 140ms ease-out;
+}
+
+.faq-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion summary:hover {
+  color: var(--brand-700);
+}
+
+.faq-accordion summary::before {
+  content: "";
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex-shrink: 0;
+  background-color: var(--brand-600);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.faq-accordion details[open] > summary::before {
+  rotate: 0deg;
+}
+
+.faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion summary::before {
+    transition: rotate 160ms var(--ease-out-snappy);
+  }
+
+  .faq-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-out-snappy);
+    transition-behavior: allow-discrete;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

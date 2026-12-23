@@ -10,25 +10,23 @@ export function SectionHeading({
   eyebrow,
   title,
   subtitle,
-  align = "center",
+  align = "left",
   className = "",
 }: SectionHeadingProps) {
   const isCenter = align === "center";
 
   return (
     <div
-      className={`reveal max-w-2xl ${isCenter ? "mx-auto text-center" : ""} ${className}`}
+      className={`max-w-[65ch] ${isCenter ? "mx-auto text-center" : ""} ${className}`}
     >
       {eyebrow ? (
-        <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brand-700 ring-1 ring-brand-100">
-          {eyebrow}
-        </span>
+        <p className="text-sm font-medium text-brand-700">{eyebrow}</p>
       ) : null}
-      <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      <h2 className="mt-2 font-display text-3xl font-semibold leading-[1.15] tracking-tight text-[#111827] sm:text-4xl">
         {title}
       </h2>
       {subtitle ? (
-        <p className="mt-3.5 text-base leading-relaxed text-slate-600 sm:text-lg">
+        <p className="mt-3 text-base leading-relaxed text-[#4B5563]">
           {subtitle}
         </p>
       ) : null}
