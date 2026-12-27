@@ -46,3 +46,18 @@ src/
   config/
     site.ts              # Data bisnis & helper WhatsApp/Rupiah
 ```
+
+## Demo bersama Kilat Laundry Coblong
+
+Jl. Melati No. 24, Coblong, Bandung · 0822-1667-1437
+Senin–Jumat 07.00–21.00 WIB · Sabtu 08.00–20.00 WIB · Minggu 09.00–17.00 WIB
+
+Gunakan data simulasi dan perangkat dengan zona waktu WIB. Gunakan **Salin rincian** atau pratinjau saja. Jangan kirim pesan ke nomor contoh. Website dan OS tidak menyinkronkan pesanan.
+
+1. Kalkulator website → Budi Santoso, Sukajadi, Senin pagi, Clean Linen, Express 3 kg × Rp12.000 = **Rp36.000**. Minimum gratis dalam 5 km adalah 3 kg Reguler, 2 kg Express dan 4 kg Lipat.
+2. Admin mengonfirmasi jangkauan, jadwal, berat aktual dan pengambilan di outlet lewat WhatsApp. Di bawah minimum dalam radius, kasir menambahkan Biaya Antar Jemput Rp8.000 satu kali. Di luar radius, sepakati ongkos terpisah secara manual.
+3. Di Pesanan → Pesanan Baru pilih Budi, masukkan Express 3 kg dan DP transfer Rp20.000. Salin aroma, slot dan cara pengambilan ke catatan. Simpan lalu buka detail → Cetak Nota. Gunakan nomor yang dihasilkan OS. Jika memakai pesanan contoh Budi berstatus Cuci, lanjutkan dari sana tanpa input ulang.
+4. Perbarui Masuk → Cuci → Setrika / Finishing → Siap Ambil. Periksa draf Kirim WA, alamat dan sisa Rp16.000. Untuk simulasi, jangan kirim. Untuk pesanan contoh atau nomor dummy baru, OS hanya menampilkan pratinjau lokal. Untuk pelanggan biasa, tombol membuka chat tanpa lampiran nota otomatis.
+5. Cocokkan nota, konfirmasi transfer sisa, Tandai Lunas, serahkan cucian lalu Tandai Diambil. Periksa riwayat dan laporan. Total pesanan Rp36.000, sisa Rp0.
+
+Gunakan lingkungan demo kosong untuk data baru. Pengaturan Firestore `settings/outlet` mengungguli nilai bawaan. Muat Data Demo melewati ID yang sudah ada. Periksa profil dan katalog lama secara manual sebelum demo. Jangan menghapus transaksi lama untuk menyelaraskan tampilan.

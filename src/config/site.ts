@@ -167,7 +167,7 @@ export const siteConfig = {
     eyebrow: "Cara Kerja",
     title: "Empat langkah tanpa keluar rumah",
     subtitle:
-      "Jadwalkan lewat WhatsApp atau kalkulator biaya di bawah, lalu pantau status cucian sampai kembali ke pintu rumah.",
+      "Jadwalkan lewat WhatsApp atau kalkulator biaya di bawah, lalu konfirmasi jadwal dengan admin. Pilih antar kembali atau ambil sendiri di outlet.",
     steps: [
       {
         step: 1,
@@ -179,7 +179,7 @@ export const siteConfig = {
         step: 2,
         title: "Timbang transparan",
         description:
-          "Cucian ditimbang dengan timbangan digital di hadapan Anda dan nota digital dikirim langsung ke chat.",
+          "Cucian ditimbang dengan timbangan digital di hadapan Anda dan kasir mencatat pesanan dan dapat mengirim rincian nota lewat WhatsApp.",
       },
       {
         step: 3,
@@ -191,7 +191,7 @@ export const siteConfig = {
         step: 4,
         title: "Antar rapi & wangi",
         description:
-          "Pakaian dikemas rapi dengan pelindung debu dan diantar kembali sesuai jadwal paket.",
+          "Pakaian dikemas rapi dengan pelindung debu dan diantar kembali atau diambil di outlet sesuai kesepakatan.",
       },
     ] satisfies ProcessStep[],
   },
@@ -212,7 +212,7 @@ export const siteConfig = {
         icon: Truck,
         title: "Antar jemput gratis radius 5 km",
         description:
-          "Gratis untuk minimum 3 kg pada paket Reguler atau 2 kg pada Express di area Coblong, Dago, dan Sukajadi.",
+          "Gratis untuk minimum 3 kg Reguler, 2 kg Express, atau 4 kg Cuci Kering Lipat di area Coblong, Dago, dan Sukajadi.",
       },
       {
         icon: Clock,
@@ -234,7 +234,7 @@ export const siteConfig = {
     title: "Pilih paket dan hitung estimasi biaya",
     subtitle:
       "Bandingkan tarif kiloan di atas, lalu gunakan kalkulator di bawah untuk melihat total biaya dan mengirim jadwal jemput ke WhatsApp.",
-    note: "Tarif kiloan berlaku untuk pakaian harian. Untuk jaket kulit, jas wol, atau karpet tebal, kurir akan mengonfirmasi harga satuan saat penjemputan.",
+    note: "Setrika Saja Rp5.000/kg tersedia melalui WhatsApp. Tarif kiloan berlaku untuk pakaian harian. Untuk jaket kulit, jas wol, atau karpet tebal, kurir akan mengonfirmasi harga satuan saat penjemputan.",
     items: [
       {
         id: "reguler",
@@ -303,6 +303,11 @@ export const siteConfig = {
       "Pagi (08.00 - 11.00)",
       "Siang (13.00 - 16.00)",
       "Sore (16.00 - 19.00)",
+    ],
+    sundayPickupSlots: [
+      "Pagi (09.00 - 11.00)",
+      "Siang (13.00 - 16.00)",
+      "Sore (16.00 - 17.00)",
     ],
     pickupFeeUnderMin: 8000,
   },
@@ -385,7 +390,7 @@ export const siteConfig = {
       {
         question: "Bagaimana sistem pembayaran laundry antar jemput?",
         answer:
-          "Pembayaran dilakukan setelah nota timbangan digital diterima atau saat pakaian diantar kembali. Kami menerima transfer bank, QRIS, dan uang tunai.",
+          "Bayar setelah ditimbang atau berikan DP dan lunasi saat pengantaran atau pengambilan di outlet. Kami menerima transfer bank, QRIS, dan uang tunai.",
       },
       {
         question: "Area mana saja yang gratis ongkos antar jemput?",
@@ -409,9 +414,9 @@ export const siteConfig = {
     eyebrow: "Lokasi & Jam Buka",
     title: "Mampir ke outlet atau jadwalkan kurir",
     subtitle:
-      "Buka setiap hari di kawasan Coblong, Bandung. Anda juga bisa dropship cucian langsung di meja resepsionis.",
+      "Buka setiap hari di kawasan Coblong, Bandung. Anda juga bisa menyerahkan cucian langsung di meja resepsionis.",
     address:
-      "Jl. Melati No. 24, Kel. Sukamaju, Kec. Coblong, Kota Bandung, Jawa Barat 40132",
+      "Jl. Melati No. 24, Coblong, Bandung",
     schedule: {
       weekday: { open: 7, close: 21 },
       saturday: { open: 8, close: 20 },

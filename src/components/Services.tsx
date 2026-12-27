@@ -19,7 +19,8 @@ export function Services() {
     items,
     satuanAddons,
     fragranceOptions,
-    pickupSlots,
+    pickupSlots: regularSlots,
+    sundayPickupSlots,
     pickupFeeUnderMin,
   } = siteConfig.services;
 
@@ -29,7 +30,11 @@ export function Services() {
   const [weightKg, setWeightKg] = useState(4);
   const [addonQty, setAddonQty] = useState<Record<string, number>>({});
   const [fragrance, setFragrance] = useState(fragranceOptions[0] ?? "Sakura Fresh");
-  const [pickupSlot, setPickupSlot] = useState(pickupSlots[0] ?? "Pagi (08.00 - 11.00)");
+  const days = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+  const [day, setDay] = useState("");
+  const [slotIndex, setSlotIndex] = useState(0);
+  const pickupSlots = day === "Minggu" ? sundayPickupSlots : regularSlots;
+  const pickupSlot = day ? day + ", " + pickupSlots[slotIndex] : "Konfirmasi dengan admin";
   const [customerName, setCustomerName] = useState("");
   const [addressArea, setAddressArea] = useState("");
   const [copied, setCopied] = useState(false);
@@ -101,6 +106,7 @@ export function Services() {
       `Slot jemput: ${pickupSlot}`,
       `Antar jemput: ${qualifiesFreePickup ? "Gratis (radius 5 km)" : formatRupiah(pickupFee)}`,
       `Estimasi total: ${formatRupiah(estimatedTotal)}`,
+      "Mohon konfirmasi jadwal, radius dan biaya akhir.",
       `Nama: ${customerName.trim() || "-"}`,
       `Area / Alamat: ${addressArea.trim() || "-"}`,
     );
@@ -407,14 +413,23 @@ export function Services() {
                   5. Slot penjemputan
                 </legend>
                 <div className="mt-2 flex flex-col gap-1.5">
-                  {pickupSlots.map((slot) => {
-                    const active = pickupSlot === slot;
+                  <select
+                    aria-label="Hari jemput"
+                    value={day}
+                    onChange={(event) => setDay(event.target.value)}
+                    className="min-h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                  >
+                    <option value="">Pilih hari atau konfirmasi via WA</option>
+                    {days.map((name) => <option key={name}>{name}</option>)}
+                  </select>
+                  {day && pickupSlots.map((slot, index) => {
+                    const active = index === slotIndex;
                     return (
                       <button
                         key={slot}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => setPickupSlot(slot)}
+                        onClick={() => setSlotIndex(index)}
                         className={`min-h-9 rounded-lg border px-3 py-1.5 text-left text-xs font-medium tabular-nums transition-colors duration-150 ${
                           active
                             ? "border-brand-700 bg-brand-50 text-brand-900"
@@ -530,7 +545,7 @@ export function Services() {
                 </span>
               </div>
               <p className="mt-1.5 text-xs text-[#6B7280]">
-                Total pasti dihitung setelah penimbangan digital di lokasi penjemputan.
+                Estimasi untuk radius 5 km. Di bawah minimum paket, ongkos {formatRupiah(pickupFeeUnderMin)}. Di luar radius, tanyakan biaya ke admin. Total akhir mengikuti hasil timbang dan konfirmasi WhatsApp.
               </p>
             </div>
 

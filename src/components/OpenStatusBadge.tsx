@@ -37,6 +37,10 @@ export function OpenStatusBadge() {
               ? schedule.saturday
               : schedule.weekday;
 
+        const nextDay = weekday === "Fri" ? schedule.saturday
+          : weekday === "Sat" ? schedule.sunday : schedule.weekday;
+        const closedForDay = nowMinutes >= today.close * 60;
+        const nextOpen = closedForDay ? nextDay.open : today.open;
         const isOpen =
           nowMinutes >= today.open * 60 && nowMinutes < today.close * 60;
 
@@ -44,12 +48,12 @@ export function OpenStatusBadge() {
           isOpen,
           label: isOpen
             ? `Buka sekarang · Tutup ${String(today.close).padStart(2, "0")}.00 WIB`
-            : `Tutup · Buka pukul ${String(today.open).padStart(2, "0")}.00 WIB`,
+            : `Tutup · Buka ${closedForDay ? "besok " : ""}pukul ${String(nextOpen).padStart(2, "0")}.00 WIB`,
         });
       } catch {
         setStatus({
-          isOpen: true,
-          label: "Senin - Jumat 07.00 - 21.00 WIB",
+          isOpen: false,
+          label: "Lihat jadwal outlet (WIB)",
         });
       }
     };
@@ -59,7 +63,7 @@ export function OpenStatusBadge() {
     return () => window.clearInterval(timer);
   }, [schedule]);
 
-  const label = status?.label ?? "Buka setiap hari mulai 07.00 WIB";
+  const label = status?.label ?? "Lihat jadwal outlet (WIB)";
 
   return (
     <span className="inline-flex items-center gap-2 text-sm font-medium text-[#374151]">
